@@ -17,3 +17,13 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ## Acknowledgements
 
 Thanks to [Magicui](https://magicui.design/docs/templates/portfolio) for the template.
+
+## Local environment
+
+To enable the contact form you need to provide a Formspree endpoint. Copy `.env.example` to `.env.local` and update the value:
+
+```
+NEXT_PUBLIC_FORM_SPREE_URL=https://formspree.io/f/your-id-here
+```
+
+Replace `your-id-here` with the ID from your Formspree form.

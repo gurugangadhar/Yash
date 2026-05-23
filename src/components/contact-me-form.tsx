@@ -29,9 +29,13 @@ export default function ContactMeForm() {
     },
   });
 
+  // Use a sensible default so the form remains usable in local development.
+  const DEFAULT_FORMSPREE_URL = "https://formspree.io/f/mzdwvgle";
+  const formspreeUrl = process.env.NEXT_PUBLIC_FORM_SPREE_URL || DEFAULT_FORMSPREE_URL;
+
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FORM_SPREE_URL!, {
+      const response = await fetch(formspreeUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -67,23 +71,31 @@ export default function ContactMeForm() {
     });
   };
 
-  if (!process.env.NEXT_PUBLIC_FORM_SPREE_URL) {
-    return (
-      <div className="py-6">
-        <p className="text-sm border border-red-500 rounded-md p-4">
-          Formspree is not configured. Please check the{" "}
-          <span className="font-bold underline">.env.local</span> file.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit, onInvalid)}
-        className="space-y-8 max-w-3xl mx-auto py-10"
-      >
+    <>
+      {!process.env.NEXT_PUBLIC_FORM_SPREE_URL && (
+        <div className="py-6">
+          <div className="text-sm border border-amber-400 rounded-md p-4 bg-amber-50">
+            <p>
+              Formspree is not configured. The form will use a development endpoint from
+              <span className="font-bold"> .env.example</span>.
+            </p>
+            <p className="mt-2">
+              For a production setup, copy the value from <span className="font-bold underline">.env.example</span> into
+              <span className="font-bold underline"> .env.local</span> and replace the ID.
+            </p>
+            <pre className="mt-3 p-3 bg-slate-50 rounded text-xs overflow-auto">
+              <code>NEXT_PUBLIC_FORM_SPREE_URL=https://formspree.io/f/your-id-here</code>
+            </pre>
+          </div>
+        </div>
+      )}
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit, onInvalid)}
+          className="space-y-8 max-w-3xl mx-auto py-10"
+        >
         <FormField
           control={form.control}
           name="email"
@@ -130,5 +142,6 @@ export default function ContactMeForm() {
         </Button>
       </form>
     </Form>
+  </>
   );
 }

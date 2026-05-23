@@ -17,8 +17,8 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   icons: {
-    icon: DATA.avatarUrl,
-    apple: DATA.avatarUrl,
+    icon: "/me.png",
+    apple: "/me.png",
   },
   title: {
     default: `${DATA.name}`,
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     "software engineer, web developer, full stack developer, frontend developer, React developer, TypeScript, Next.js, portfolio, software development, programming",
   authors: [
     {
-      name: DATA.name,
+      name: "Chirag Aggarwal",
     },
   ],
   openGraph: {
     title: `${DATA.name}`,
     description: DATA.description,
-    images: [DATA.avatarUrl],
-    url: DATA.url,
+    images: ["/me.png"],
+    url: "https://www.chiragaggarwal.tech",
     siteName: `${DATA.name}'s Portfolio`,
     locale: "en_US",
     type: "website",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     title: `${DATA.name}`,
     card: "summary_large_image",
-    images: [`${DATA.url}${DATA.avatarUrl}`],
+    images: [`${DATA.url}/me.png`],
   },
   alternates: {
     canonical: `${DATA.url}`,
